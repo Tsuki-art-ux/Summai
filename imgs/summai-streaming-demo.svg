@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="stream-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27"/>
+      <stop offset="100%" style="stop-color:#0f172a"/>
+    </linearGradient>
+    <linearGradient id="stream-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0ea5e9"/>
+      <stop offset="50%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="stream-accent2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#0ea5e9"/>
+    </linearGradient>
+    <filter id="glow-stream">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="url(#stream-bg)"/>
+
+  <!-- Title -->
+  <text x="450" y="45" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="22" font-weight="700">🌊 Streaming-First Protocol</text>
+  <text x="450" y="70" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="12">SSE 流式透传 · 首字 &lt; 2s · 可中断 · 断点友好</text>
+
+  <!-- Timeline base line -->
+  <line x1="100" y1="250" x2="800" y2="250" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="250" x2="800" y2="250" stroke="url(#stream-accent)" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Timeline labels -->
+  <text x="100" y="275" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">0ms</text>
+  <text x="250" y="275" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">~500ms</text>
+  <text x="450" y="275" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">~2s</text>
+  <text x="600" y="275" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">~5s</text>
+  <text x="800" y="275" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">完成</text>
+
+  <!-- Phase 1: Content Extraction -->
+  <g transform="translate(100, 120)">
+    <rect width="140" height="100" rx="10" fill="#1e293b" stroke="#0ea5e9" stroke-width="1" opacity="0.9"/>
+    <text x="70" y="24" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Phase 1</text>
+    <text x="70" y="44" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">内容提取</text>
+    <text x="70" y="62" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Readability 提取</text>
+    <text x="70" y="76" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">5 级降级策略</text>
+    <!-- Progress bar -->
+    <rect x="10" y="86" width="120" height="4" rx="2" fill="#0f172a"/>
+    <rect x="10" y="86" width="120" height="4" rx="2" fill="#0ea5e9" opacity="0.8">
+      <animate attributeName="width" from="0" to="120" dur="2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Phase 2: Prompt Routing -->
+  <g transform="translate(260, 120)">
+    <rect width="140" height="100" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1" opacity="0.9"/>
+    <text x="70" y="24" text-anchor="middle" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Phase 2</text>
+    <text x="70" y="44" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Prompt 路由</text>
+    <text x="70" y="62" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">页面类型检测</text>
+    <text x="70" y="76" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">模板匹配 + 组装</text>
+    <rect x="10" y="86" width="120" height="4" rx="2" fill="#0f172a"/>
+    <rect x="10" y="86" width="120" height="4" rx="2" fill="#8b5cf6" opacity="0.8">
+      <animate attributeName="width" from="0" to="120" dur="2.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Phase 3: Streaming -->
+  <g transform="translate(420, 100)">
+    <rect width="200" height="120" rx="10" fill="#1e293b" stroke="url(#stream-accent)" stroke-width="1.5" opacity="0.9"/>
+    <text x="100" y="24" text-anchor="middle" fill="url(#stream-accent)" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Phase 3 ⚡</text>
+    <text x="100" y="44" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">SSE 流式输出</text>
+    <text x="100" y="62" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Token 逐个透传到 UI</text>
+    <text x="100" y="76" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">可中断 · AbortController</text>
+
+    <!-- Streaming visualization -->
+    <g transform="translate(10, 88)">
+      <rect width="180" height="20" rx="4" fill="#0f172a"/>
+      <!-- Token blocks appearing -->
+      <rect x="2" y="2" width="8" height="16" rx="2" fill="#0ea5e9" opacity="0.8">
+        <animate attributeName="opacity" values="0;0.8;0.8" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="12" y="2" width="6" height="16" rx="2" fill="#0ea5e9" opacity="0.7">
+        <animate attributeName="opacity" values="0;0;0.7" dur="3s" begin="0.2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="20" y="2" width="10" height="16" rx="2" fill="#8b5cf6" opacity="0.7">
+        <animate attributeName="opacity" values="0;0;0.7" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="32" y="2" width="7" height="16" rx="2" fill="#8b5cf6" opacity="0.6">
+        <animate attributeName="opacity" values="0;0;0.6" dur="3s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="41" y="2" width="12" height="16" rx="2" fill="#06b6d4" opacity="0.6">
+        <animate attributeName="opacity" values="0;0;0.6" dur="3s" begin="1.1s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="55" y="2" width="5" height="16" rx="2" fill="#06b6d4" opacity="0.5">
+        <animate attributeName="opacity" values="0;0;0.5" dur="3s" begin="1.4s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="62" y="2" width="9" height="16" rx="2" fill="#22c55e" opacity="0.5">
+        <animate attributeName="opacity" values="0;0;0.5" dur="3s" begin="1.7s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Cursor blink -->
+      <rect x="73" y="2" width="2" height="16" rx="1" fill="white" opacity="0.6">
+        <animate attributeName="opacity" values="0;0;0.6;0.6;0" dur="3s" begin="2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+
+  <!-- Phase 4: Complete -->
+  <g transform="translate(640, 120)">
+    <rect width="140" height="100" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1" opacity="0.9"/>
+    <text x="70" y="24" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Phase 4</text>
+    <text x="70" y="44" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="500">完成 ✓</text>
+    <text x="70" y="62" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">Token 统计</text>
+    <text x="70" y="76" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">费用估算 · 质量评分</text>
+    <!-- Checkmark -->
+    <circle cx="70" cy="90" r="6" fill="#22c55e" opacity="0.3"/>
+    <path d="M65 90 L68 93 L75 86" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flow dots along timeline -->
+  <g filter="url(#glow-stream)">
+    <circle r="5" fill="#0ea5e9">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M100,250 L800,250"/>
+    </circle>
+    <circle r="4" fill="#8b5cf6">
+      <animateMotion dur="4s" repeatCount="indefinite" begin="0.8s" path="M100,250 L800,250"/>
+    </circle>
+    <circle r="3" fill="#06b6d4">
+      <animateMotion dur="4s" repeatCount="indefinite" begin="1.6s" path="M100,250 L800,250"/>
+    </circle>
+  </g>
+
+  <!-- Milestone markers on timeline -->
+  <circle cx="100" cy="250" r="6" fill="#0ea5e9" opacity="0.8"/>
+  <circle cx="250" cy="250" r="6" fill="#8b5cf6" opacity="0.8"/>
+  <circle cx="450" cy="250" r="8" fill="url(#stream-accent)" opacity="0.9">
+    <animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="450" y="240" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">First Token!</text>
+  <circle cx="600" cy="250" r="6" fill="#06b6d4" opacity="0.8"/>
+  <circle cx="800" cy="250" r="6" fill="#22c55e" opacity="0.8"/>
+
+  <!-- Bottom stats -->
+  <g transform="translate(80, 310)">
+    <rect width="740" height="160" rx="14" fill="#1e293b" opacity="0.4" stroke="#334155" stroke-width="0.5"/>
+    <text x="370" y="28" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1">STREAMING ADVANTAGES</text>
+
+    <!-- Advantage cards -->
+    <g transform="translate(20, 46)">
+      <rect width="165" height="96" rx="8" fill="#0f172a" stroke="#0ea5e9" stroke-width="0.5"/>
+      <text x="82" y="28" text-anchor="middle" fill="#0ea5e9" font-family="system-ui, sans-serif" font-size="28">⚡</text>
+      <text x="82" y="52" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11" font-weight="600">首字 &lt; 2s</text>
+      <text x="82" y="70" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">用户感知接近实时</text>
+      <text x="82" y="84" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">无需等待完整响应</text>
+    </g>
+
+    <g transform="translate(200, 46)">
+      <rect width="165" height="96" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.5"/>
+      <text x="82" y="28" text-anchor="middle" fill="#8b5cf6" font-family="system-ui, sans-serif" font-size="28">⏹</text>
+      <text x="82" y="52" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11" font-weight="600">可中断</text>
+      <text x="82" y="70" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">AbortController 透传</text>
+      <text x="82" y="84" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">节省 Token 成本</text>
+    </g>
+
+    <g transform="translate(380, 46)">
+      <rect width="165" height="96" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="0.5"/>
+      <text x="82" y="28" text-anchor="middle" fill="#06b6d4" font-family="system-ui, sans-serif" font-size="28">🔄</text>
+      <text x="82" y="52" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11" font-weight="600">断点友好</text>
+      <text x="82" y="70" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">网络抖动不丢 Token</text>
+      <text x="82" y="84" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">已生成内容保留</text>
+    </g>
+
+    <g transform="translate(560, 46)">
+      <rect width="165" height="96" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="0.5"/>
+      <text x="82" y="28" text-anchor="middle" fill="#22c55e" font-family="system-ui, sans-serif" font-size="28">🧩</text>
+      <text x="82" y="52" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Agent 就绪</text>
+      <text x="82" y="70" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">流式架构是基础</text>
+      <text x="82" y="84" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">工具调用 / 多步推理</text>
+    </g>
+  </g>
+</svg>

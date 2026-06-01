@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="priv-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27"/>
+      <stop offset="100%" style="stop-color:#0f172a"/>
+    </linearGradient>
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#16a34a;stop-opacity:0.1"/>
+    </linearGradient>
+    <filter id="glow-priv">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="soft-shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="url(#priv-bg)"/>
+
+  <!-- Ambient -->
+  <circle cx="450" cy="250" r="200" fill="#22c55e" opacity="0.03"/>
+
+  <!-- Title -->
+  <text x="450" y="48" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="22" font-weight="700">🔒 Privacy Boundary — 隐私边界</text>
+  <text x="450" y="72" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="12">零后端 · BYOK · 数据永不离开你的浏览器</text>
+
+  <!-- Browser zone -->
+  <g transform="translate(80, 100)">
+    <rect width="300" height="340" rx="16" fill="#1e293b" opacity="0.4" stroke="#334155" stroke-width="1" stroke-dasharray="6 3"/>
+    <text x="150" y="30" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1">YOUR BROWSER</text>
+
+    <!-- Shield icon -->
+    <g transform="translate(115, 60)">
+      <path d="M35 0 L70 15 L70 45 C70 65 35 80 35 80 C35 80 0 65 0 45 L0 15 Z" fill="url(#shield-grad)" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="35" y="52" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="28">🔐</text>
+    </g>
+
+    <!-- API Key storage -->
+    <g transform="translate(30, 160)">
+      <rect width="240" height="50" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="120" y="22" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">API Key (XOR+Base64 混淆)</text>
+      <text x="120" y="40" text-anchor="middle" fill="#475569" font-family="monospace" font-size="10">sk-••••••••••••••a3f2</text>
+    </g>
+
+    <!-- Content extraction -->
+    <g transform="translate(30, 225)">
+      <rect width="240" height="50" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="120" y="22" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">提取的页面内容</text>
+      <text x="120" y="40" text-anchor="middle" fill="#475569" font-family="monospace" font-size="10">chrome.storage.local</text>
+    </g>
+
+    <!-- History -->
+    <g transform="translate(30, 290)">
+      <rect width="240" height="36" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="120" y="24" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">📋 摘要历史 (本地存储)</text>
+    </g>
+  </g>
+
+  <!-- "No Server" zone in center -->
+  <g transform="translate(400, 190)">
+    <rect width="100" height="160" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.5"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ef4444" font-family="system-ui, sans-serif" font-size="24">🚫</text>
+    <text x="50" y="55" text-anchor="middle" fill="#f87171" font-family="system-ui, sans-serif" font-size="10" font-weight="600">NO SERVER</text>
+    <text x="50" y="80" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">❌ 无后端</text>
+    <text x="50" y="96" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">❌ 无遥测</text>
+    <text x="50" y="112" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">❌ 无统计</text>
+    <text x="50" y="128" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">❌ 无日志</text>
+    <text x="50" y="150" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="8">卸载即清除</text>
+  </g>
+
+  <!-- AI Provider zone -->
+  <g transform="translate(520, 100)">
+    <rect width="300" height="340" rx="16" fill="#1e293b" opacity="0.4" stroke="#334155" stroke-width="1" stroke-dasharray="6 3"/>
+    <text x="150" y="30" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1">AI PROVIDER</text>
+
+    <!-- OpenAI -->
+    <g transform="translate(30, 55)">
+      <rect width="240" height="80" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+      <text x="120" y="24" text-anchor="middle" fill="#10b981" font-family="system-ui, sans-serif" font-size="13" font-weight="600">OpenAI</text>
+      <text x="120" y="44" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">api.openai.com</text>
+      <text x="120" y="62" text-anchor="middle" fill="#475569" font-family="monospace" font-size="9">GPT-4o · GPT-4.1 · ...</text>
+    </g>
+
+    <!-- Claude -->
+    <g transform="translate(30, 150)">
+      <rect width="240" height="80" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+      <text x="120" y="24" text-anchor="middle" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Anthropic Claude</text>
+      <text x="120" y="44" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">api.anthropic.com</text>
+      <text x="120" y="62" text-anchor="middle" fill="#475569" font-family="monospace" font-size="9">Haiku · Sonnet · Opus</text>
+    </g>
+
+    <!-- Custom gateway -->
+    <g transform="translate(30, 245)">
+      <rect width="240" height="55" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="120" y="24" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Custom Gateway</text>
+      <text x="120" y="42" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="9">Ollama / vLLM / Azure / 自建</text>
+    </g>
+  </g>
+
+  <!-- Flow arrows: Browser → Provider (encrypted) -->
+  <g filter="url(#glow-priv)">
+    <!-- API Key flow (top) -->
+    <path d="M385 200 Q 450 180 515 180" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.6"/>
+    <text x="450" y="172" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="8">加密 API Key</text>
+
+    <!-- Content flow (middle) -->
+    <path d="M385 260 Q 450 260 515 260" fill="none" stroke="#0ea5e9" stroke-width="2" opacity="0.8"/>
+    <polygon points="512,255 522,260 512,265" fill="#0ea5e9" opacity="0.8"/>
+    <circle r="3" fill="#0ea5e9">
+      <animateMotion dur="2s" repeatCount="indefinite" path="M385 260 Q 450 260 515 260"/>
+    </circle>
+    <text x="450" y="252" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="8">页面内容</text>
+
+    <!-- Response flow (bottom) -->
+    <path d="M515 320 Q 450 320 385 320" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.8"/>
+    <polygon points="388,315 378,320 388,325" fill="#8b5cf6" opacity="0.8"/>
+    <circle r="3" fill="#8b5cf6">
+      <animateMotion dur="2s" repeatCount="indefinite" path="M515 320 Q 450 320 385 320"/>
+    </circle>
+    <text x="450" y="312" text-anchor="middle" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="8">流式摘要 Token</text>
+  </g>
+
+  <!-- Bottom badges -->
+  <g transform="translate(120, 465)">
+    <rect width="140" height="22" rx="11" fill="#22c55e" opacity="0.08" stroke="#22c55e" stroke-width="0.5"/>
+    <text x="70" y="15" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="9" font-weight="500">✅ Key 仅 Background 可读</text>
+  </g>
+  <g transform="translate(280, 465)">
+    <rect width="140" height="22" rx="11" fill="#22c55e" opacity="0.08" stroke="#22c55e" stroke-width="0.5"/>
+    <text x="70" y="15" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="9" font-weight="500">✅ 自动遮蔽后 4 位</text>
+  </g>
+  <g transform="translate(440, 465)">
+    <rect width="140" height="22" rx="11" fill="#22c55e" opacity="0.08" stroke="#22c55e" stroke-width="0.5"/>
+    <text x="70" y="15" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="9" font-weight="500">✅ 卸载即清除数据</text>
+  </g>
+  <g transform="translate(600, 465)">
+    <rect width="140" height="22" rx="11" fill="#22c55e" opacity="0.08" stroke="#22c55e" stroke-width="0.5"/>
+    <text x="70" y="15" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="9" font-weight="500">✅ XOR+Base64 混淆</text>
+  </g>
+</svg>
